@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const borderColor = type === 'warning' ? 'border-amarillo-mostaza' : type === 'success' ? 'border-emerald-500' : 'border-marron-artesanal';
 
     toastContainer.innerHTML = `
-      <div id="active-toast" class="toast-enter flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#1E2E24]/95 text-blanco-crema shadow-2xl border ${borderColor} backdrop-blur-md max-w-md w-full">
+      <div id="active-toast" class="pointer-events-auto toast-enter flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#1E2E24]/95 text-blanco-crema shadow-2xl border ${borderColor} backdrop-blur-md max-w-md w-full">
         ${toastIcon}
         <div class="flex-1 text-sm font-medium leading-snug">
           ${message}
@@ -70,28 +70,186 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // ==========================================
-  // 2. MENÚ MÓVIL Y NAVEGACIÓN
+  // 2. MENÚ MÓVIL, SCROLL SEGURO Y CARRUSEL MÓVIL
   // ==========================================
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+  const mainHeader = document.querySelector('header');
+
+  function closeMobileMenu() {
+    if (mobileMenu) {
+      mobileMenu.classList.add('hidden');
+    }
+  }
+
+  function scrollToSection(sectionId) {
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    closeMobileMenu();
+
+    requestAnimationFrame(() => {
+      const headerHeight = mainHeader ? mainHeader.getBoundingClientRect().height : 80;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - headerHeight - 12;
+      window.scrollTo({
+        top: Math.max(0, targetTop),
+        behavior: 'smooth'
+      });
+    });
+  }
 
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       const isOpen = !mobileMenu.classList.contains('hidden');
       if (isOpen) {
-        mobileMenu.classList.add('hidden');
+        closeMobileMenu();
       } else {
         mobileMenu.classList.remove('hidden');
       }
     });
 
     mobileNavLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#') && href.length > 1) {
+          e.preventDefault();
+          scrollToSection(href.slice(1));
+        } else {
+          closeMobileMenu();
+        }
       });
     });
   }
+
+  // Enlaces internos en toda la página (evita quedar cubiertos por el header sticky en móvil)
+  document.querySelectorAll('a[href^="#"]:not(.mobile-nav-link)').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href') || '';
+      if (href.length > 1) {
+        const id = href.slice(1);
+        if (document.getElementById(id)) {
+          e.preventDefault();
+          scrollToSection(id);
+        }
+      }
+    });
+  });
+
+  // Inicializar controles de carruseles móviles
+  const carouselRegistry = new Map();
+
+  function initMobileCarousels() {
+    document.querySelectorAll('.mobile-carousel-controls[data-carousel-for]').forEach(controls => {
+      const containerId = controls.getAttribute('data-carousel-for');
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const slides = Array.from(container.children).filter(el =>
+        el.classList.contains('card-craft') || el.classList.contains('pilar-card')
+      );
+      const dotsContainer = controls.querySelector('.carousel-dots');
+      const prevBtn = controls.querySelector('.carousel-prev');
+      const nextBtn = controls.querySelector('.carousel-next');
+
+      if (!slides.length) return;
+
+      const dots = [];
+      if (dotsContainer) {
+        dotsContainer.innerHTML = '';
+        slides.forEach((_, idx) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Ir a la tarjeta ${idx + 1}`);
+          dot.className = idx === 0
+            ? 'w-5 h-2 rounded-full bg-verde-bosque transition-all duration-200'
+            : 'w-2 h-2 rounded-full bg-borde-tierra transition-all duration-200';
+          dot.addEventListener('click', () => {
+            scrollToSlide(idx);
+          });
+          dotsContainer.appendChild(dot);
+          dots.push(dot);
+        });
+      }
+
+      function getClosestSlideIndex() {
+        const containerCenter = container.scrollLeft + container.clientWidth / 2;
+        let closestIdx = 0;
+        let minDist = Infinity;
+        slides.forEach((slide, idx) => {
+          const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+          const dist = Math.abs(containerCenter - slideCenter);
+          if (dist < minDist) {
+            minDist = dist;
+            closestIdx = idx;
+          }
+        });
+        return closestIdx;
+      }
+
+      function updateDots(activeIdx) {
+        dots.forEach((dot, idx) => {
+          if (idx === activeIdx) {
+            dot.className = 'w-5 h-2 rounded-full bg-verde-bosque transition-all duration-200';
+          } else {
+            dot.className = 'w-2 h-2 rounded-full bg-borde-tierra transition-all duration-200';
+          }
+        });
+        if (prevBtn) {
+          prevBtn.disabled = activeIdx === 0;
+          prevBtn.classList.toggle('opacity-40', activeIdx === 0);
+        }
+        if (nextBtn) {
+          nextBtn.disabled = activeIdx === slides.length - 1;
+          nextBtn.classList.toggle('opacity-40', activeIdx === slides.length - 1);
+        }
+      }
+
+      function scrollToSlide(idx) {
+        const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+        const slide = slides[clamped];
+        if (!slide) return;
+        const left = slide.offsetLeft - (container.clientWidth - slide.offsetWidth) / 2;
+        container.scrollTo({
+          left: Math.max(0, left),
+          behavior: 'smooth'
+        });
+        updateDots(clamped);
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          scrollToSlide(getClosestSlideIndex() - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          scrollToSlide(getClosestSlideIndex() + 1);
+        });
+      }
+
+      let scrollTicking = false;
+      container.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+          scrollTicking = true;
+          requestAnimationFrame(() => {
+            updateDots(getClosestSlideIndex());
+            scrollTicking = false;
+          });
+        }
+      }, { passive: true });
+
+      updateDots(0);
+      carouselRegistry.set(containerId, {
+        controls,
+        reset: () => {
+          container.scrollLeft = 0;
+          updateDots(0);
+        }
+      });
+    });
+  }
+
+  initMobileCarousels();
 
   // ==========================================
   // 3. SUBPESTAÑAS DE TALLERES (Presenciales vs Tutoriales)
@@ -102,22 +260,42 @@ document.addEventListener('DOMContentLoaded', () => {
   const viewTutoriales = document.getElementById('tutorials-container') || document.getElementById('view-tutoriales');
 
   function setTalleresTab(active) {
+    if (!tabPresencialesBtn || !tabTutorialesBtn || !viewPresenciales || !viewTutoriales) return;
+    const presencialesControls = document.querySelector('[data-carousel-for="view-presenciales"]');
+    const tutorialesControls = document.querySelector('[data-carousel-for="tutorials-container"]');
+
     if (active === 'presenciales') {
       tabPresencialesBtn.classList.add('bg-verde-bosque', 'text-white', 'shadow-sm');
       tabPresencialesBtn.classList.remove('bg-transparent', 'text-texto-oscuro/80', 'hover:text-verde-bosque');
+      tabPresencialesBtn.setAttribute('aria-pressed', 'true');
+
       tabTutorialesBtn.classList.remove('bg-verde-bosque', 'text-white', 'shadow-sm');
       tabTutorialesBtn.classList.add('bg-transparent', 'text-texto-oscuro/80', 'hover:text-verde-bosque');
+      tabTutorialesBtn.setAttribute('aria-pressed', 'false');
 
       viewPresenciales.classList.remove('hidden');
       viewTutoriales.classList.add('hidden');
+      if (presencialesControls) presencialesControls.classList.remove('hidden');
+      if (tutorialesControls) tutorialesControls.classList.add('hidden');
+
+      const reg = carouselRegistry.get('view-presenciales');
+      if (reg) reg.reset();
     } else {
       tabTutorialesBtn.classList.add('bg-verde-bosque', 'text-white', 'shadow-sm');
       tabTutorialesBtn.classList.remove('bg-transparent', 'text-texto-oscuro/80', 'hover:text-verde-bosque');
+      tabTutorialesBtn.setAttribute('aria-pressed', 'true');
+
       tabPresencialesBtn.classList.remove('bg-verde-bosque', 'text-white', 'shadow-sm');
       tabPresencialesBtn.classList.add('bg-transparent', 'text-texto-oscuro/80', 'hover:text-verde-bosque');
+      tabPresencialesBtn.setAttribute('aria-pressed', 'false');
 
       viewTutoriales.classList.remove('hidden');
       viewPresenciales.classList.add('hidden');
+      if (tutorialesControls) tutorialesControls.classList.remove('hidden');
+      if (presencialesControls) presencialesControls.classList.add('hidden');
+
+      const reg = carouselRegistry.get('tutorials-container');
+      if (reg) reg.reset();
     }
   }
 
@@ -344,13 +522,33 @@ document.addEventListener('DOMContentLoaded', () => {
   const registroHeaderSubtitle = document.getElementById('registro-header-subtitle');
   const registroContainer = document.getElementById('registro-card-container');
 
+  function closeAllMobileDropdowns(exceptWrapper = null) {
+    document.querySelectorAll('.mobile-multiselect').forEach(wrapper => {
+      if (wrapper === exceptWrapper) return;
+      const btn = wrapper.querySelector('button[aria-expanded]');
+      const panel = wrapper.querySelector('[id$="-dropdown-panel"]');
+      const chevron = wrapper.querySelector('.dropdown-chevron');
+      if (panel) panel.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (chevron) chevron.classList.remove('rotate-180');
+    });
+  }
+
   function setVolunteerRole(role) {
+    closeAllMobileDropdowns();
+
     if (role === 'docente') {
       // Activar pestaña docente con Marrón artesanal
-      tabBtnDocente.classList.add('bg-marron-artesanal', 'text-white', 'shadow-md');
-      tabBtnDocente.classList.remove('text-[#1E1B26]/70', 'hover:text-marron-artesanal', 'bg-transparent');
-      tabBtnParticipante.classList.remove('bg-verde-bosque', 'text-white', 'shadow-md');
-      tabBtnParticipante.classList.add('text-[#1E1B26]/70', 'hover:text-verde-bosque', 'bg-transparent');
+      if (tabBtnDocente) {
+        tabBtnDocente.classList.remove('text-texto-oscuro/75', 'text-[#1E1B26]/70', 'hover:text-marron-artesanal', 'bg-transparent');
+        tabBtnDocente.classList.add('bg-marron-artesanal', 'text-white', 'shadow-md');
+        tabBtnDocente.setAttribute('aria-pressed', 'true');
+      }
+      if (tabBtnParticipante) {
+        tabBtnParticipante.classList.remove('bg-verde-bosque', 'text-white', 'shadow-md');
+        tabBtnParticipante.classList.add('text-texto-oscuro/75', 'hover:text-verde-bosque', 'bg-transparent');
+        tabBtnParticipante.setAttribute('aria-pressed', 'false');
+      }
 
       // Modificar Header dinámicamente
       if (registroHeaderBadge) {
@@ -367,14 +565,26 @@ document.addEventListener('DOMContentLoaded', () => {
         registroContainer.className = 'bg-blanco-crema rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-marron-artesanal transition-all duration-300';
       }
 
-      formDocente.classList.remove('hidden');
-      formParticipante.classList.add('hidden');
+      if (formDocente) {
+        formDocente.classList.remove('hidden');
+        formDocente.setAttribute('aria-hidden', 'false');
+      }
+      if (formParticipante) {
+        formParticipante.classList.add('hidden');
+        formParticipante.setAttribute('aria-hidden', 'true');
+      }
     } else {
       // Activar pestaña participante con Verde bosque
-      tabBtnParticipante.classList.add('bg-verde-bosque', 'text-white', 'shadow-md');
-      tabBtnParticipante.classList.remove('text-[#1E1B26]/70', 'hover:text-verde-bosque', 'bg-transparent');
-      tabBtnDocente.classList.remove('bg-marron-artesanal', 'text-white', 'shadow-md');
-      tabBtnDocente.classList.add('text-[#1E1B26]/70', 'hover:text-marron-artesanal', 'bg-transparent');
+      if (tabBtnParticipante) {
+        tabBtnParticipante.classList.remove('text-texto-oscuro/75', 'text-[#1E1B26]/70', 'hover:text-verde-bosque', 'bg-transparent');
+        tabBtnParticipante.classList.add('bg-verde-bosque', 'text-white', 'shadow-md');
+        tabBtnParticipante.setAttribute('aria-pressed', 'true');
+      }
+      if (tabBtnDocente) {
+        tabBtnDocente.classList.remove('bg-marron-artesanal', 'text-white', 'shadow-md');
+        tabBtnDocente.classList.add('text-texto-oscuro/75', 'hover:text-marron-artesanal', 'bg-transparent');
+        tabBtnDocente.setAttribute('aria-pressed', 'false');
+      }
 
       // Modificar Header dinámicamente
       if (registroHeaderBadge) {
@@ -391,8 +601,14 @@ document.addEventListener('DOMContentLoaded', () => {
         registroContainer.className = 'bg-blanco-crema rounded-3xl p-6 sm:p-10 shadow-xl border-2 border-verde-bosque transition-all duration-300';
       }
 
-      formParticipante.classList.remove('hidden');
-      formDocente.classList.add('hidden');
+      if (formParticipante) {
+        formParticipante.classList.remove('hidden');
+        formParticipante.setAttribute('aria-hidden', 'false');
+      }
+      if (formDocente) {
+        formDocente.classList.add('hidden');
+        formDocente.setAttribute('aria-hidden', 'true');
+      }
     }
   }
 
@@ -408,46 +624,172 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnHeroAprender) {
     btnHeroAprender.addEventListener('click', () => {
       setVolunteerRole('participante');
-      document.getElementById('registro').scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('registro');
     });
   }
 
   if (btnHeroEnsenar) {
     btnHeroEnsenar.addEventListener('click', () => {
       setVolunteerRole('docente');
-      document.getElementById('registro').scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('registro');
     });
   }
 
   // ==========================================
-  // 6. FORMULARIO DOCENTE: CONDICIONAL "OTROS"
+  // 6. FORMULARIO DOCENTE: CONDICIONAL "OTROS" Y LISTAS DESPLEGABLES MÓVIL
   // ==========================================
   const docenteEspecialidadRadios = document.querySelectorAll('input[name="docente_especialidad"]');
+  const docenteEspecialidadSelect = document.getElementById('docente_especialidad_select');
   const docenteOtrosContainer = document.getElementById('docente-otros-container');
-  const docenteOtrosInput = document.getElementById('docente-otros-input');
+  const docenteOtrosInput = document.getElementById('docente_otros_input') || document.getElementById('docente-otros-input');
 
-  docenteEspecialidadRadios.forEach(radio => {
-    radio.addEventListener('change', () => {
-      if (radio.value === 'Otros') {
+  function syncDocenteEspecialidad(value) {
+    docenteEspecialidadRadios.forEach(r => {
+      r.checked = (r.value === value);
+    });
+    if (docenteEspecialidadSelect && docenteEspecialidadSelect.value !== value) {
+      docenteEspecialidadSelect.value = value || '';
+    }
+    if (docenteOtrosContainer && docenteOtrosInput) {
+      if (value === 'Otros') {
         docenteOtrosContainer.classList.remove('hidden');
         docenteOtrosInput.setAttribute('required', 'required');
-        docenteOtrosInput.focus();
       } else {
         docenteOtrosContainer.classList.add('hidden');
         docenteOtrosInput.removeAttribute('required');
         docenteOtrosInput.value = '';
       }
+    }
+  }
+
+  docenteEspecialidadRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      if (radio.checked) {
+        syncDocenteEspecialidad(radio.value);
+        if (radio.value === 'Otros' && docenteOtrosInput) {
+          docenteOtrosInput.focus();
+        }
+      }
     });
   });
 
+  if (docenteEspecialidadSelect) {
+    docenteEspecialidadSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      syncDocenteEspecialidad(val);
+      if (val === 'Otros' && docenteOtrosInput) {
+        docenteOtrosInput.focus();
+      }
+    });
+  }
+
+  function setupMobileMultiDropdown({ wrapperId, btnId, panelId, labelId, desktopSelector, mobileSelector, placeholder }) {
+    const wrapper = document.getElementById(wrapperId);
+    const btn = document.getElementById(btnId);
+    const panel = document.getElementById(panelId);
+    const label = document.getElementById(labelId);
+    const desktopChecks = document.querySelectorAll(desktopSelector);
+    const mobileChecks = document.querySelectorAll(mobileSelector);
+    const chevron = wrapper ? wrapper.querySelector('.dropdown-chevron') : null;
+
+    function updateLabel() {
+      if (!label) return;
+      const selected = Array.from(desktopChecks).filter(c => c.checked).map(c => c.value);
+      if (selected.length === 0) {
+        label.textContent = placeholder;
+        label.classList.add('text-texto-oscuro/75');
+      } else {
+        label.textContent = selected.join(', ');
+        label.classList.remove('text-texto-oscuro/75');
+      }
+    }
+
+    if (btn && panel && wrapper) {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = panel.classList.contains('hidden');
+        closeAllMobileDropdowns(wrapper);
+        if (isHidden) {
+          panel.classList.remove('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+          if (chevron) chevron.classList.add('rotate-180');
+        } else {
+          panel.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+          if (chevron) chevron.classList.remove('rotate-180');
+        }
+      });
+    }
+
+    desktopChecks.forEach(dc => {
+      dc.addEventListener('change', () => {
+        mobileChecks.forEach(mc => {
+          if (mc.value === dc.value) mc.checked = dc.checked;
+        });
+        updateLabel();
+      });
+    });
+
+    mobileChecks.forEach(mc => {
+      mc.addEventListener('change', () => {
+        desktopChecks.forEach(dc => {
+          if (dc.value === mc.value) dc.checked = mc.checked;
+        });
+        updateLabel();
+      });
+    });
+
+    return {
+      syncFromDesktop: () => {
+        mobileChecks.forEach(mc => {
+          const match = Array.from(desktopChecks).find(dc => dc.value === mc.value);
+          mc.checked = Boolean(match && match.checked);
+        });
+        updateLabel();
+      }
+    };
+  }
+
+  const docenteDiasDropdown = setupMobileMultiDropdown({
+    wrapperId: 'docente-dias-dropdown',
+    btnId: 'docente-dias-dropdown-btn',
+    panelId: 'docente-dias-dropdown-panel',
+    labelId: 'docente-dias-dropdown-label',
+    desktopSelector: '.docente-dia-check',
+    mobileSelector: '.docente-dia-mobile-check',
+    placeholder: 'Selecciona tus días disponibles...'
+  });
+
+  const docenteTurnosDropdown = setupMobileMultiDropdown({
+    wrapperId: 'docente-turnos-dropdown',
+    btnId: 'docente-turnos-dropdown-btn',
+    panelId: 'docente-turnos-dropdown-panel',
+    labelId: 'docente-turnos-dropdown-label',
+    desktopSelector: '.docente-turno-check',
+    mobileSelector: '.docente-turno-mobile-check',
+    placeholder: 'Selecciona tus turnos preferidos...'
+  });
+
   // ==========================================
-  // 7. FORMULARIO PARTICIPANTE: MÁXIMO 3 OPCIONES & TOAST
+  // 7. FORMULARIO PARTICIPANTE: MÁXIMO 3 OPCIONES, LISTA MÓVIL & TOAST
   // ==========================================
   const participanteCheckboxes = document.querySelectorAll('.participante-craft-check');
+  const participanteMobileCheckboxes = document.querySelectorAll('.participante-craft-mobile-check');
+  const participanteDropdownWrapper = document.getElementById('participante-crafts-dropdown');
+  const participanteDropdownBtn = document.getElementById('participante-crafts-dropdown-btn');
+  const participanteDropdownPanel = document.getElementById('participante-crafts-dropdown-panel');
+  const participanteDropdownLabel = document.getElementById('participante-crafts-dropdown-label');
   const selectionCountBadge = document.getElementById('participante-selection-count');
   const participanteOtrosCheck = document.getElementById('participante-check-otros');
   const participanteOtrosContainer = document.getElementById('participante-otros-container');
   const participanteOtrosInput = document.getElementById('participante-otros-input');
+
+  function syncParticipantMobileChecks() {
+    participanteMobileCheckboxes.forEach(mc => {
+      const match = Array.from(participanteCheckboxes).find(dc => dc.value === mc.value);
+      mc.checked = Boolean(match && match.checked);
+    });
+  }
 
   function updateParticipantCounter() {
     const checked = Array.from(participanteCheckboxes).filter(cb => cb.checked);
@@ -462,8 +804,21 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    if (participanteDropdownLabel) {
+      if (count === 0) {
+        participanteDropdownLabel.textContent = 'Selecciona hasta 3 artesanías...';
+        participanteDropdownLabel.classList.add('text-texto-oscuro/75');
+      } else {
+        const names = checked.map(c => c.value === 'Otros' ? 'Otra artesanía' : c.value);
+        participanteDropdownLabel.textContent = `${count}/3: ${names.join(', ')}`;
+        participanteDropdownLabel.classList.remove('text-texto-oscuro/75');
+      }
+    }
+
+    syncParticipantMobileChecks();
+
     // Toggle otros
-    if (participanteOtrosCheck) {
+    if (participanteOtrosCheck && participanteOtrosContainer && participanteOtrosInput) {
       if (participanteOtrosCheck.checked) {
         participanteOtrosContainer.classList.remove('hidden');
         participanteOtrosInput.setAttribute('required', 'required');
@@ -477,6 +832,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return count;
   }
 
+  if (participanteDropdownBtn && participanteDropdownPanel && participanteDropdownWrapper) {
+    const chevron = participanteDropdownWrapper.querySelector('.dropdown-chevron');
+    participanteDropdownBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = participanteDropdownPanel.classList.contains('hidden');
+      closeAllMobileDropdowns(participanteDropdownWrapper);
+      if (isHidden) {
+        participanteDropdownPanel.classList.remove('hidden');
+        participanteDropdownBtn.setAttribute('aria-expanded', 'true');
+        if (chevron) chevron.classList.add('rotate-180');
+      } else {
+        participanteDropdownPanel.classList.add('hidden');
+        participanteDropdownBtn.setAttribute('aria-expanded', 'false');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    });
+  }
+
   participanteCheckboxes.forEach(cb => {
     cb.addEventListener('change', (e) => {
       const checkedBoxes = Array.from(participanteCheckboxes).filter(c => c.checked);
@@ -487,6 +860,31 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       updateParticipantCounter();
     });
+  });
+
+  participanteMobileCheckboxes.forEach(mc => {
+    mc.addEventListener('change', () => {
+      const desktopTarget = Array.from(participanteCheckboxes).find(dc => dc.value === mc.value);
+      if (!desktopTarget) return;
+
+      if (mc.checked) {
+        const checkedBoxes = Array.from(participanteCheckboxes).filter(c => c.checked);
+        if (checkedBoxes.length >= 3 && !desktopTarget.checked) {
+          mc.checked = false;
+          showToast('⚠️ Has alcanzado el límite máximo permitido de 3 talleres para garantizar una dedicación óptima.', 'warning', 4500);
+          return;
+        }
+      }
+      desktopTarget.checked = mc.checked;
+      updateParticipantCounter();
+    });
+  });
+
+  // Cerrar listas desplegables móviles al tocar fuera
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.mobile-multiselect')) {
+      closeAllMobileDropdowns();
+    }
   });
 
   // Establecer fecha por defecto (hoy)
@@ -520,7 +918,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
 
-      document.getElementById('registro').scrollIntoView({ behavior: 'smooth' });
+      scrollToSection('registro');
     });
   });
 
@@ -631,7 +1029,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       openConfirmationModal(summaryHTML, () => {
         formDocente.reset();
-        docenteOtrosContainer.classList.add('hidden');
+        syncDocenteEspecialidad('');
+        docenteDiasDropdown.syncFromDesktop();
+        docenteTurnosDropdown.syncFromDesktop();
+        closeAllMobileDropdowns();
         showToast('¡Registro de docente enviado correctamente! Bienvenido/a a la comunidad.', 'success');
       });
     });
@@ -722,6 +1123,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closeAllMobileDropdowns();
       if (modalTutorial && !modalTutorial.classList.contains('hidden')) {
         closeTutorialModal();
       }

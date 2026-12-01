@@ -57,7 +57,7 @@
   <!-- AVISO FLOTANTE (TOAST) SUPERIOR -->
   <!-- ======================================================== -->
   <div id="toast-container"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-auto px-4 w-full max-w-md transition-all"></div>
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none px-4 w-full max-w-md transition-all"></div>
 
   <!-- ======================================================== -->
   <!-- HEADER STICKY (VERDE BOSQUE & MARRÓN ARTESANAL) -->
@@ -160,7 +160,7 @@
     <!-- SECCIÓN HERO (#inicio) - FONDO BEIGE NATURAL -->
     <!-- ======================================================== -->
     <section id="inicio"
-      class="relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-beige-natural bg-artisan-texture border-b border-borde-tierra">
+      class="scroll-mt-24 relative pt-12 pb-20 md:pt-20 md:pb-32 overflow-hidden bg-beige-natural bg-artisan-texture border-b border-borde-tierra">
       <!-- Halos decorativos suaves inspirados en el bosque amazónico -->
       <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[#EBF2EE]/70 blur-3xl pointer-events-none"></div>
       <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-[#F5ECE4]/70 blur-3xl pointer-events-none"></div>
@@ -286,13 +286,12 @@
         </div>
 
       </div>
-      </div>
     </section>
 
     <!-- ======================================================== -->
     <!-- SECCIÓN TALLERES VOLUNTARIOS (#talleres) -->
     <!-- ======================================================== -->
-    <section id="talleres" class="py-20 bg-beige-suave border-b border-borde-tierra">
+    <section id="talleres" class="scroll-mt-24 py-20 bg-beige-suave border-b border-borde-tierra">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Cabecera de la Sección (Verde bosque en encabezados) -->
@@ -311,13 +310,13 @@
 
           <!-- Selector de Subpestañas Interactivas -->
           <div
-            class="inline-flex p-1.5 bg-beige-natural rounded-2xl border border-borde-tierra mt-4 max-w-md w-full sm:w-auto">
-            <button type="button" id="tab-presenciales-btn"
-              class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold bg-verde-bosque text-white shadow-sm transition-all">
+            class="flex flex-col sm:inline-flex sm:flex-row gap-1.5 sm:gap-0 p-1.5 bg-beige-natural rounded-2xl border border-borde-tierra mt-4 max-w-md w-full sm:w-auto mx-auto">
+            <button type="button" id="tab-presenciales-btn" aria-pressed="true"
+              class="w-full sm:w-auto sm:flex-initial px-4 sm:px-5 py-3 sm:py-2.5 rounded-xl text-sm font-bold bg-verde-bosque text-white shadow-sm transition-all">
               Talleres Presenciales (Cupos en Vivo)
             </button>
-            <button type="button" id="tab-tutoriales-btn"
-              class="flex-1 sm:flex-initial px-5 py-2.5 rounded-xl text-sm font-bold text-texto-oscuro/80 hover:text-verde-bosque transition-all">
+            <button type="button" id="tab-tutoriales-btn" aria-pressed="false"
+              class="w-full sm:w-auto sm:flex-initial px-4 sm:px-5 py-3 sm:py-2.5 rounded-xl text-sm font-bold text-texto-oscuro/80 hover:text-verde-bosque transition-all">
               Tutoriales y Guías Paso a Paso
             </button>
           </div>
@@ -326,7 +325,7 @@
         <!-- ========================================== -->
         <!-- VISTA 1: TALLERES PRESENCIALES (TARJETAS EN BLANCO CREMA CON FOTOGRAFÍAS REALES) -->
         <!-- ========================================== -->
-        <div id="view-presenciales" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        <div id="view-presenciales" class="mobile-carousel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
 
           <!-- Tarjeta 1: Tejido tradicional en telar -->
           <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm">
@@ -804,10 +803,21 @@
 
         </div>
 
+        <!-- Controles de Carrusel (Solo Móvil) para Talleres Presenciales -->
+        <div class="mobile-carousel-controls md:hidden flex items-center justify-between mt-4 px-1" data-carousel-for="view-presenciales">
+          <button type="button" class="carousel-prev w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Taller anterior">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="carousel-dots flex items-center gap-1.5"></div>
+          <button type="button" class="carousel-next w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Siguiente taller">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
         <!-- ========================================== -->
         <!-- VISTA 2: TUTORIALES Y GUÍAS PASO A PASO (CON VISTAS PREVIAS DE VIDEO REALES) -->
         <!-- ========================================== -->
-        <div id="tutorials-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="tutorials-container" class="hidden mobile-carousel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           <!-- Tutorial 1: Telar -->
           <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm cursor-pointer"
@@ -963,13 +973,24 @@
 
         </div>
 
+        <!-- Controles de Carrusel (Solo Móvil) para Tutoriales -->
+        <div class="mobile-carousel-controls hidden md:hidden flex items-center justify-between mt-4 px-1" data-carousel-for="tutorials-container">
+          <button type="button" class="carousel-prev w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Tutorial anterior">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="carousel-dots flex items-center gap-1.5"></div>
+          <button type="button" class="carousel-next w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Siguiente tutorial">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
       </div>
     </section>
 
     <!-- ======================================================== -->
     <!-- SECCIÓN PATRIMONIO VIVO (#patrimonio) - FONDO BEIGE NATURAL -->
     <!-- ======================================================== -->
-    <section id="patrimonio" class="py-20 bg-beige-natural">
+    <section id="patrimonio" class="scroll-mt-24 py-20 bg-beige-natural">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
         <!-- Cabecera -->
@@ -988,7 +1009,7 @@
         </div>
 
         <!-- Galería de Piezas Tradicionales con Fotografías Reales y Significado Cultural -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div id="patrimonio-carousel" class="mobile-carousel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
 
           <!-- Pieza 1: Vasija Ceremonial con Diseños Amazónicos -->
           <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm">
@@ -1125,6 +1146,17 @@
 
         </div>
 
+        <!-- Controles de Carrusel (Solo Móvil) para Patrimonio Vivo -->
+        <div class="mobile-carousel-controls md:hidden flex items-center justify-between !mt-4 px-1" data-carousel-for="patrimonio-carousel">
+          <button type="button" class="carousel-prev w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Pieza anterior">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="carousel-dots flex items-center gap-1.5"></div>
+          <button type="button" class="carousel-next w-10 h-10 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Siguiente pieza">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+
         <!-- Banner sobre Preservación de Tradiciones Artesanales (Verde Bosque & Marrón Artesanal) -->
         <div
           class="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-verde-bosque via-[#1E402E] to-marron-artesanal text-white shadow-xl relative overflow-hidden border border-marron-artesanal/40">
@@ -1163,7 +1195,7 @@
     <!-- ======================================================== -->
     <!-- SECCIÓN SOBRE NUESTRO PROYECTO (#nosotros) -->
     <!-- ======================================================== -->
-    <section id="nosotros" class="py-20 bg-beige-suave border-b border-borde-tierra">
+    <section id="nosotros" class="scroll-mt-24 py-20 bg-beige-suave border-b border-borde-tierra">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -1186,10 +1218,10 @@
             </div>
 
             <!-- Tres Pilares Fundamentales (Tarjetas en Blanco Crema con Bordes en Marrón Artesanal) -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div id="nosotros-pilares" class="mobile-carousel-sm grid grid-cols-1 sm:grid-cols-3 gap-5">
 
               <!-- Pilar 1 -->
-              <div class="p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
+              <div class="pilar-card p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
                 <div
                   class="w-10 h-10 rounded-xl bg-verde-bosque text-white flex items-center justify-center font-bold text-lg shadow-sm">
                   1
@@ -1202,7 +1234,7 @@
               </div>
 
               <!-- Pilar 2 -->
-              <div class="p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
+              <div class="pilar-card p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
                 <div
                   class="w-10 h-10 rounded-xl bg-marron-artesanal text-white flex items-center justify-center font-bold text-lg shadow-sm">
                   2
@@ -1215,7 +1247,7 @@
               </div>
 
               <!-- Pilar 3 -->
-              <div class="p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
+              <div class="pilar-card p-5 rounded-2xl bg-blanco-crema border border-borde-tierra space-y-2.5 shadow-sm">
                 <div
                   class="w-10 h-10 rounded-xl bg-amarillo-mostaza text-texto-oscuro flex items-center justify-center font-bold text-lg shadow-sm">
                   3
@@ -1227,6 +1259,17 @@
                 </p>
               </div>
 
+            </div>
+
+            <!-- Controles de Carrusel (Solo Móvil <640px) para Pilares -->
+            <div class="mobile-carousel-controls sm:hidden flex items-center justify-between !mt-3 px-1" data-carousel-for="nosotros-pilares">
+              <button type="button" class="carousel-prev w-9 h-9 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Pilar anterior">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <div class="carousel-dots flex items-center gap-1.5"></div>
+              <button type="button" class="carousel-next w-9 h-9 rounded-full bg-blanco-crema border border-borde-tierra text-verde-bosque flex items-center justify-center shadow-sm active:scale-95" aria-label="Siguiente pilar">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </button>
             </div>
           </div>
 
@@ -1267,24 +1310,24 @@
     <!-- ======================================================== -->
     <!-- SECCIÓN DE REGISTRO DE VOLUNTARIADO (#registro) - FONDO BEIGE NATURAL -->
     <!-- ======================================================== -->
-    <section id="registro" class="py-20 bg-beige-natural bg-artisan-texture">
+    <section id="registro" class="scroll-mt-24 py-20 bg-beige-natural bg-artisan-texture">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Pestañas Principales: Docente vs Participante -->
         <div class="flex justify-center mb-8">
           <div
-            class="inline-flex p-1.5 bg-blanco-crema rounded-full border border-borde-tierra shadow-sm max-w-md w-full">
-            <button type="button" id="tab-docente-btn"
-              class="flex-1 py-3 px-6 rounded-full text-sm font-bold text-texto-oscuro/75 hover:text-marron-artesanal transition-all flex items-center justify-center gap-2">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            class="flex flex-col sm:inline-flex sm:flex-row gap-1.5 sm:gap-0 p-1.5 bg-blanco-crema rounded-2xl sm:rounded-full border border-borde-tierra shadow-sm max-w-md w-full">
+            <button type="button" id="tab-docente-btn" aria-pressed="false"
+              class="w-full sm:w-auto sm:flex-1 py-3 px-4 sm:px-6 rounded-xl sm:rounded-full text-sm font-bold text-texto-oscuro/75 hover:text-marron-artesanal transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
               </svg>
               <span>Docente Voluntario</span>
             </button>
-            <button type="button" id="tab-participante-btn"
-              class="flex-1 py-3 px-6 rounded-full text-sm font-bold bg-verde-bosque text-white shadow-md transition-all flex items-center justify-center gap-2">
-              <svg class="w-4 h-4 text-amarillo-mostaza" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <button type="button" id="tab-participante-btn" aria-pressed="true"
+              class="w-full sm:w-auto sm:flex-1 py-3 px-4 sm:px-6 rounded-xl sm:rounded-full text-sm font-bold bg-verde-bosque text-white shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4 shrink-0 text-amarillo-mostaza" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                   d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
@@ -1357,12 +1400,31 @@
 
             <!-- Especialidad Artesanal Principal (Selección Única + Otros) -->
             <div>
-              <label class="block text-xs font-bold text-verde-bosque uppercase tracking-wider mb-2">
+              <label for="docente_especialidad_select" class="block text-xs font-bold text-verde-bosque uppercase tracking-wider mb-2">
                 Especialidad artesanal principal (Selección única) *
               </label>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+
+              <!-- Lista desplegable (Solo Móvil) -->
+              <div class="md:hidden relative">
+                <select id="docente_especialidad_select"
+                  class="w-full appearance-none px-4 py-3.5 pr-10 rounded-2xl border border-borde-tierra bg-blanco-crema focus:border-marron-artesanal focus:ring-2 focus:ring-marron-suave outline-none transition-all text-sm font-semibold text-texto-oscuro">
+                  <option value="">Selecciona tu especialidad artesanal...</option>
+                  <option value="Tejido en telar">Tejido en telar</option>
+                  <option value="Cerámica y modelado">Cerámica y modelado</option>
+                  <option value="Bordado ancestral">Bordado ancestral</option>
+                  <option value="Cestería vegetal">Cestería vegetal</option>
+                  <option value="Tallado en madera">Tallado en madera</option>
+                  <option value="Otros">Otros (especificar)...</option>
+                </select>
+                <svg class="w-4 h-4 text-marron-artesanal pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+
+              <!-- Botones píldora (Escritorio) -->
+              <div class="hidden md:grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <label class="craft-pill theme-docente block">
-                  <input type="radio" name="docente_especialidad" value="Tejido en telar" required>
+                  <input type="radio" name="docente_especialidad" value="Tejido en telar">
                   <div class="pill-box p-3 rounded-2xl text-xs font-bold text-center hover:border-marron-artesanal">
                     Tejido en telar
                   </div>
@@ -1416,7 +1478,51 @@
               <label class="block text-xs font-bold text-verde-bosque uppercase tracking-wider mb-2">
                 Días disponibles (Selección múltiple) *
               </label>
-              <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+
+              <!-- Lista desplegable múltiple (Solo Móvil) -->
+              <div class="md:hidden relative mobile-multiselect" id="docente-dias-dropdown">
+                <button type="button" id="docente-dias-dropdown-btn" aria-expanded="false"
+                  class="w-full px-4 py-3.5 rounded-2xl border border-borde-tierra bg-blanco-crema flex items-center justify-between text-left text-sm font-semibold text-texto-oscuro focus:border-marron-artesanal focus:ring-2 focus:ring-marron-suave outline-none transition-all">
+                  <span id="docente-dias-dropdown-label" class="truncate pr-2 text-texto-oscuro/75">Selecciona tus días disponibles...</span>
+                  <svg class="dropdown-chevron w-4 h-4 text-marron-artesanal shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div id="docente-dias-dropdown-panel"
+                  class="hidden mt-2 p-2 rounded-2xl border border-borde-tierra bg-blanco-crema shadow-lg space-y-1 max-h-60 overflow-y-auto">
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Lunes">
+                    <span>Lunes</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Martes">
+                    <span>Martes</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Miércoles">
+                    <span>Miércoles</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Jueves">
+                    <span>Jueves</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Viernes">
+                    <span>Viernes</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Sábado">
+                    <span>Sábado</span>
+                  </label>
+                  <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                    <input type="checkbox" class="docente-dia-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Domingo">
+                    <span>Domingo</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Botones píldora (Escritorio) -->
+              <div class="hidden md:grid grid-cols-4 sm:grid-cols-7 gap-2">
                 <label class="craft-pill theme-docente block">
                   <input type="checkbox" class="docente-dia-check" value="Lunes">
                   <div class="pill-box py-2.5 text-center rounded-xl text-xs font-bold hover:border-marron-artesanal">
@@ -1468,7 +1574,35 @@
                 <label class="block text-xs font-bold text-verde-bosque uppercase tracking-wider mb-2">
                   Turnos preferidos *
                 </label>
-                <div class="flex items-center gap-2">
+
+                <!-- Lista desplegable múltiple (Solo Móvil) -->
+                <div class="md:hidden relative mobile-multiselect" id="docente-turnos-dropdown">
+                  <button type="button" id="docente-turnos-dropdown-btn" aria-expanded="false"
+                    class="w-full px-4 py-3.5 rounded-2xl border border-borde-tierra bg-blanco-crema flex items-center justify-between text-left text-sm font-semibold text-texto-oscuro focus:border-marron-artesanal focus:ring-2 focus:ring-marron-suave outline-none transition-all">
+                    <span id="docente-turnos-dropdown-label" class="truncate pr-2 text-texto-oscuro/75">Selecciona tus turnos preferidos...</span>
+                    <svg class="dropdown-chevron w-4 h-4 text-marron-artesanal shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </button>
+                  <div id="docente-turnos-dropdown-panel"
+                    class="hidden mt-2 p-2 rounded-2xl border border-borde-tierra bg-blanco-crema shadow-lg space-y-1">
+                    <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                      <input type="checkbox" class="docente-turno-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Mañana">
+                      <span>Mañana</span>
+                    </label>
+                    <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                      <input type="checkbox" class="docente-turno-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Tarde">
+                      <span>Tarde</span>
+                    </label>
+                    <label class="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-marron-suave/50 cursor-pointer text-sm font-medium">
+                      <input type="checkbox" class="docente-turno-mobile-check w-4 h-4 accent-[#A66B3F] rounded" value="Noche">
+                      <span>Noche</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Botones píldora (Escritorio) -->
+                <div class="hidden md:flex items-center gap-2">
                   <label class="craft-pill theme-docente flex-1 block">
                     <input type="checkbox" class="docente-turno-check" value="Mañana">
                     <div class="pill-box p-2.5 text-center rounded-xl text-xs font-bold">
@@ -1574,7 +1708,71 @@
                 </span>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Lista desplegable múltiple (Solo Móvil) -->
+              <div class="md:hidden relative mobile-multiselect" id="participante-crafts-dropdown">
+                <button type="button" id="participante-crafts-dropdown-btn" aria-expanded="false"
+                  class="w-full px-4 py-3.5 rounded-2xl border border-borde-tierra bg-blanco-crema flex items-center justify-between text-left text-sm font-semibold text-texto-oscuro focus:border-verde-bosque focus:ring-2 focus:ring-verde-suave outline-none transition-all">
+                  <span id="participante-crafts-dropdown-label" class="truncate pr-2 text-texto-oscuro/75">Selecciona hasta 3 artesanías...</span>
+                  <svg class="dropdown-chevron w-4 h-4 text-verde-bosque shrink-0 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+                <div id="participante-crafts-dropdown-panel"
+                  class="hidden mt-2 p-2 rounded-2xl border border-borde-tierra bg-blanco-crema shadow-lg space-y-1 max-h-72 overflow-y-auto">
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Tejido tradicional en telar">
+                      <span>Tejido tradicional en telar</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-amarillo-mostaza text-texto-oscuro font-bold shrink-0">3 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Cerámica tradicional y modelado">
+                      <span>Cerámica tradicional y modelado</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-amarillo-mostaza text-texto-oscuro font-bold shrink-0">2 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Bordado ancestral y simbología">
+                      <span>Bordado ancestral y simbología</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-beige-natural text-verde-bosque font-bold shrink-0">8 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Cestería con fibras vegetales">
+                      <span>Cestería con fibras vegetales</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-amarillo-mostaza/40 text-marron-oscuro font-bold shrink-0">4 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Tallado en madera tradicional">
+                      <span>Tallado en madera tradicional</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-amarillo-mostaza text-texto-oscuro font-bold shrink-0">2 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Bisutería con semillas nativas">
+                      <span>Bisutería con semillas nativas</span>
+                    </span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-beige-natural text-verde-bosque font-bold shrink-0">6 cupos</span>
+                  </label>
+                  <label class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl hover:bg-verde-suave/60 cursor-pointer text-sm">
+                    <span class="flex items-center gap-2.5 font-semibold text-texto-oscuro">
+                      <input type="checkbox" class="participante-craft-mobile-check w-4 h-4 accent-[#28563E] rounded shrink-0" value="Otros">
+                      <span>Otra artesanía de Loreto (especificar)</span>
+                    </span>
+                    <span class="text-[11px] text-marron-artesanal font-semibold shrink-0">Sujeto a apertura</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Botones píldora (Escritorio) -->
+              <div class="hidden md:grid grid-cols-1 sm:grid-cols-2 gap-3">
 
                 <label class="craft-pill block">
                   <input type="checkbox" class="participante-craft-check" value="Tejido tradicional en telar">
