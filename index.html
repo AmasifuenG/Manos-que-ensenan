@@ -807,10 +807,10 @@
         <!-- ========================================== -->
         <!-- VISTA 2: TUTORIALES Y GUÍAS PASO A PASO (CON VISTAS PREVIAS DE VIDEO REALES) -->
         <!-- ========================================== -->
-        <div id="tutorials-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div id="tutorials-container" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
           <!-- Tutorial 1: Telar -->
-          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm"
+          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm cursor-pointer"
                data-tutorial-id="telar"
                data-video-url="https://www.youtube.com/embed/nZsZ8GhuP8Y?si=Liab5pdnWkj9iQz6&autoplay=1"
                data-tutorial-title="Fundamentos del Tejido en Telar"
@@ -862,7 +862,7 @@
           </div>
 
           <!-- Tutorial 2: Cerámica -->
-          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm"
+          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm cursor-pointer"
                data-tutorial-id="ceramica"
                data-video-url="https://www.youtube.com/embed/gQuGjJzzlfA?si=0F5n7zfoiSa3tC88&autoplay=1"
                data-tutorial-title="Modelado y Bruñido con Piedra"
@@ -911,64 +911,14 @@
             </div>
           </div>
 
-          <!-- Tutorial 3: Bordado -->
-          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm"
-               data-tutorial-id="bordado"
-               data-video-url="https://www.youtube.com/embed/t9-w-9_r75s?si=uV2nZ3lX9xV4y_uM&autoplay=1"
-               data-tutorial-title="Simbología del Bordado Nativo"
-               data-tutorial-desc="Aprende la significación de la flora ribereña y los caminos del río plasmados en puntadas vivas.">
-            <div class="relative h-44 w-full overflow-hidden group">
-              <img src="/images/tutorial-bordado.jpg" alt="Video tutorial de bordado artesanal a mano con motivos y simbología nativa" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
-              
-              <div class="absolute top-3 left-3">
-                <span class="px-2.5 py-1 rounded-md bg-[#EBF2EE]/95 text-verde-bosque text-xs font-bold backdrop-blur-sm">Video & Guía</span>
-              </div>
-              
-              <div class="absolute top-3 right-3">
-                <span class="flex items-center gap-1 text-xs font-bold text-white bg-black/60 px-2.5 py-1 rounded-full backdrop-blur-sm">
-                  <svg class="w-3.5 h-3.5 text-amarillo-mostaza" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                  32 min
-                </span>
-              </div>
-
-              <div class="absolute inset-0 flex items-center justify-center">
-                <div class="w-12 h-12 rounded-full bg-amarillo-mostaza/90 text-texto-oscuro flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                  <svg class="w-6 h-6 ml-0.5 text-texto-oscuro" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="p-6 space-y-3 flex-grow flex flex-col justify-between">
-              <div>
-                <h3 class="font-heading font-bold text-lg text-verde-bosque">
-                  Simbología del Bordado Nativo
-                </h3>
-                <p class="text-xs text-texto-oscuro/80 leading-relaxed mt-1">
-                  Aprende la significación de la flora ribereña y los caminos del río plasmados en puntadas vivas.
-                </p>
-              </div>
-
-              <button type="button" 
-                      class="btn-open-tutorial mt-4 w-full py-2.5 px-3 rounded-xl font-bold text-xs text-texto-oscuro bg-amarillo-mostaza hover:bg-mostaza-oscuro transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95" 
-                      data-tutorial-id="bordado"
-                      data-video-url="https://www.youtube.com/embed/t9-w-9_r75s?si=uV2nZ3lX9xV4y_uM&autoplay=1"
-                      data-tutorial-title="Simbología del Bordado Nativo"
-                      data-tutorial-desc="Aprende la significación de la flora ribereña y los caminos del río plasmados en puntadas vivas.">
-                <span>Ver guía y video</span>
-                <svg class="w-3.5 h-3.5 text-verde-bosque" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
-              </button>
-            </div>
-          </div>
-
-          <!-- Tutorial 4: Cestería -->
-          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm"
+          <!-- Tutorial 3: Chambira -->
+          <div class="card-craft rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm cursor-pointer"
                data-tutorial-id="cesteria"
-               data-video-url="https://www.youtube.com/embed/gQuGjJzzlfA?si=0F5n7zfoiSa3tC88&autoplay=1"
-               data-tutorial-title="Tejido Helicoidal con Chambira"
-               data-tutorial-desc="Torsión y anudado de fibra de palma amazónica para la creación de canastos resistentes y duraderos.">
+               data-video-url="https://www.youtube.com/embed/t-nouQKFrIs?si=kOoT4FUyuXnkmEG_&autoplay=1"
+               data-tutorial-title="Tejido y Torcido de Fibra de Chambira"
+               data-tutorial-desc="Preparación, torcido manual y tejido tradicional con fibra de palma amazónica chambira para elaborar jicras, bolsos y canastos de Loreto.">
             <div class="relative h-44 w-full overflow-hidden group">
-              <img src="/images/tutorial-cesteria.jpg" alt="Video tutorial de tejido helicoidal con fibra natural de palma de chambira" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="/images/tutorial-cesteria.jpg" alt="Video tutorial de tejido y torcido de fibra de chambira de Loreto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
               
               <div class="absolute top-3 left-3">
@@ -992,19 +942,19 @@
             <div class="p-6 space-y-3 flex-grow flex flex-col justify-between">
               <div>
                 <h3 class="font-heading font-bold text-lg text-verde-bosque">
-                  Tejido Helicoidal con Chambira
+                  Tejido y Torcido de Fibra de Chambira
                 </h3>
                 <p class="text-xs text-texto-oscuro/80 leading-relaxed mt-1">
-                  Torsión y anudado de fibra de palma amazónica para la creación de canastos resistentes y duraderos.
+                  Preparación, torcido manual y tejido tradicional con fibra de palma amazónica chambira para elaborar jicras, bolsos y canastos de Loreto.
                 </p>
               </div>
 
               <button type="button" 
                       class="btn-open-tutorial mt-4 w-full py-2.5 px-3 rounded-xl font-bold text-xs text-texto-oscuro bg-amarillo-mostaza hover:bg-mostaza-oscuro transition-colors flex items-center justify-center gap-1.5 shadow-sm active:scale-95" 
                       data-tutorial-id="cesteria"
-                      data-video-url="https://www.youtube.com/embed/gQuGjJzzlfA?si=0F5n7zfoiSa3tC88&autoplay=1"
-                      data-tutorial-title="Tejido Helicoidal con Chambira"
-                      data-tutorial-desc="Torsión y anudado de fibra de palma amazónica para la creación de canastos resistentes y duraderos.">
+                      data-video-url="https://www.youtube.com/embed/t-nouQKFrIs?si=kOoT4FUyuXnkmEG_&autoplay=1"
+                      data-tutorial-title="Tejido y Torcido de Fibra de Chambira"
+                      data-tutorial-desc="Preparación, torcido manual y tejido tradicional con fibra de palma amazónica chambira para elaborar jicras, bolsos y canastos de Loreto.">
                 <span>Ver guía y video</span>
                 <svg class="w-3.5 h-3.5 text-verde-bosque" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
               </button>

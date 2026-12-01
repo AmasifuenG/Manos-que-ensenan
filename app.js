@@ -137,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
       duracion: '24 minutos',
       nivel: 'Intermedio',
       imagen: '/images/tutorial-telar.jpg',
+      videoUrl: 'https://www.youtube.com/embed/nZsZ8GhuP8Y?si=Liab5pdnWkj9iQz6&autoplay=1',
       resumen: 'Aprende el urdido de hilos de algodón y lanas teñidas con cortezas nativas de Loreto, la colocación de lizos y el primer diseño del telar tradicional.',
       materiales: [
         'Telar de cintura de madera dura amazónica con espadas de batán',
@@ -160,6 +161,7 @@ document.addEventListener('DOMContentLoaded', () => {
       duracion: '18 minutos',
       nivel: 'Básico / Todos los niveles',
       imagen: '/images/tutorial-ceramica.jpg',
+      videoUrl: 'https://www.youtube.com/embed/gQuGjJzzlfA?si=0F5n7zfoiSa3tC88&autoplay=1',
       resumen: 'Técnica de rollo y pellizco para crear una múcura tradicional, seguida por el frotado con cantos rodados de río para lograr un bruñido impermeable sin esmalte.',
       materiales: [
         '1.5 kg de arcilla roja ribereña decantada y purificada',
@@ -176,55 +178,34 @@ document.addEventListener('DOMContentLoaded', () => {
       ],
       consejo: 'Deja secar la pieza siempre bajo sombra y envuelta en tela para evitar grietas por el calor húmedo.'
     },
-    'bordado': {
-      titulo: 'Simbología Ancestral y Puntos del Bordado Tradicional',
-      artesania: 'Bordado ancestral',
-      docente: 'Maestra Elena Mayhua',
-      duracion: '32 minutos',
-      nivel: 'Básico',
-      imagen: '/images/tutorial-bordado.jpg',
-      resumen: 'Descubre los trazos iconográficos que narran la cosmovisión comunitaria: la flor de cantuta, la espiral del agua y los caminos de las cordilleras.',
-      materiales: [
-        'Tela de lino o tocuyo crudo de algodón nativo',
-        'Hilos de estambre o seda vegetal teñidos con achiote y corteza',
-        'Agujas capoteras de punta roma',
-        'Bastidor circular de madera con tornillo de ajuste'
-      ],
-      pasos: [
-        'Paso 1: Calcado del patrón tradicional mediante puntos de tiza orgánica.',
-        'Paso 2: Montaje tenso de la tela en el bastidor sin deformar la trama.',
-        'Paso 3: Puntada de cadeneta tupida para delinear los contornos sagrados.',
-        'Paso 4: Relleno en relieve combinando colores cálidos y verdes para dar volumen.',
-        'Paso 5: Fijación de nudos invisibles en el reverso.'
-      ],
-      consejo: 'Cada color cuenta una historia: los tonos tierra son la fertilidad y la madera; los verdes y mostaza, el follaje y el sol protector.'
-    },
     'cesteria': {
-      titulo: 'Tejido Espiral con Fibras de Palma Chambira',
-      artesania: 'Cestería vegetal',
-      docente: 'Don Braulio Champi',
+      titulo: 'Tejido y Torcido de Fibra de Chambira',
+      artesania: 'Cestería y tejido amazónico',
+      docente: 'Maestra artesana de Loreto',
       duracion: '20 minutos',
       nivel: 'Intermedio',
       imagen: '/images/tutorial-cesteria.jpg',
-      resumen: 'Manejo de fibras de chambira y tamshi: preparación, humedecido, torsión manual y tejido helicoidal para canastos utilitarios de gran resistencia.',
+      videoUrl: 'https://www.youtube.com/embed/t-nouQKFrIs?si=kOoT4FUyuXnkmEG_&autoplay=1',
+      resumen: 'Preparación, torcido manual y tejido tradicional con fibra de palma amazónica chambira para elaborar jicras, bolsos y canastos de Loreto.',
       materiales: [
-        'Fibras vegetales hidratadas de palma chambira',
-        'Punzón de madera dura o aguja de cestería',
-        'Tijeras de poda o cuchilla afilada',
-        'Recipiente con agua para humedecer periódicamente las hebras'
+        'Cogollos tiernos y fibra seleccionada de palma chambira (Astrocaryum chambira)',
+        'Tintes naturales de la selva amazónica (huito, achiote y cortezas nativas)',
+        'Punzón de madera dura o aguja de cestería tradicional',
+        'Recipiente con agua para humedecer periódicamente las hebras durante el torcido'
       ],
       pasos: [
-        'Paso 1: Selección y clasificación de fibras según flexibilidad y calibre.',
-        'Paso 2: Iniciación del núcleo espiral con nudo de ojo central.',
-        'Paso 3: Enlazado envolvente usando el punzón para abrir paso al cordón guía.',
-        'Paso 4: Expansión de las paredes mediante inclinación progresiva del haz.',
-        'Paso 5: Remate trenzado del borde superior con doble refuerzo.'
+        'Paso 1: Extracción cuidadosa de la fibra vegetal del cogollo tierno y secado a la sombra.',
+        'Paso 2: Tinturado artesanal con decocciones de hojas, cortezas y frutos nativos.',
+        'Paso 3: Torcido manual de las fibras sobre el muslo para obtener hilos continuos y resistentes.',
+        'Paso 4: Tejido tradicional y anudado de malla para la base y cuerpo de la pieza.',
+        'Paso 5: Remate de bordes y asas con trenzado autóctono reforzado.'
       ],
-      consejo: 'Nunca dejes que la fibra se reseque mientras tejes; una fibra bien hidratada es dócil y jamás se quiebra.'
+      consejo: 'Humedece ligeramente la palma de la mano antes de torcer la chambira sobre el muslo; la presión constante logra un hilo suave, tupido e impermeable.'
     }
   };
 
   const tutorialModal = document.getElementById('tutorial-modal') || document.getElementById('modal-tutorial');
+  const modalTutorial = tutorialModal;
   const tutorialCloseBtn = document.getElementById('tutorial-modal-close-btn') || document.getElementById('modal-tutorial-close');
   const tutorialIframe = document.getElementById('tutorial-video-iframe');
   const tutorialTitleEl = document.getElementById('tutorial-modal-title');
@@ -242,8 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
       tutorialDescEl.textContent = desc || (data && data.resumen) || '';
     }
 
-    if (tutorialIframe && videoUrl) {
-      tutorialIframe.src = videoUrl;
+    const finalVideoUrl = videoUrl || (data && data.videoUrl) || '';
+    if (tutorialIframe && finalVideoUrl) {
+      tutorialIframe.src = finalVideoUrl;
     }
 
     if (data) {
@@ -301,12 +283,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // Clic en botones .btn-open-tutorial para abrir el modal con el video correspondiente
   document.querySelectorAll('.btn-open-tutorial').forEach(btn => {
     btn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const button = e.currentTarget;
       const card = button.closest('.card-craft');
       const videoUrl = button.getAttribute('data-video-url') || (card && card.getAttribute('data-video-url')) || '';
       const title = button.getAttribute('data-tutorial-title') || (card && card.getAttribute('data-tutorial-title')) || '';
       const desc = button.getAttribute('data-tutorial-desc') || (card && card.getAttribute('data-tutorial-desc')) || '';
       const tutorialId = button.getAttribute('data-tutorial-id') || (card && card.getAttribute('data-tutorial-id')) || '';
+      openTutorialModal(videoUrl, title, desc, tutorialId);
+    });
+  });
+
+  // Clic directo en las tarjetas de tutoriales para abrir el modal
+  document.querySelectorAll('#tutorials-container .card-craft').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('.btn-open-tutorial')) return;
+      const button = card.querySelector('.btn-open-tutorial');
+      const videoUrl = (button && button.getAttribute('data-video-url')) || card.getAttribute('data-video-url') || '';
+      const title = (button && button.getAttribute('data-tutorial-title')) || card.getAttribute('data-tutorial-title') || '';
+      const desc = (button && button.getAttribute('data-tutorial-desc')) || card.getAttribute('data-tutorial-desc') || '';
+      const tutorialId = (button && button.getAttribute('data-tutorial-id')) || card.getAttribute('data-tutorial-id') || '';
       openTutorialModal(videoUrl, title, desc, tutorialId);
     });
   });
