@@ -6,7 +6,7 @@
  * Desarrollado por Gracia Milagros y Zuleyka Vilchez - Two girl studio
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+function initManosQueEnsenanApp() {
   // ==========================================
   // 1. GESTIÓN DE NOTIFICACIONES TOAST FLOTANTE
   // ==========================================
@@ -1152,4 +1152,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initManosQueEnsenanApp);
+} else {
+  initManosQueEnsenanApp();
+}
